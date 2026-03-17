@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: smartapply-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_MODEL
+        value: nvidia/llama-3.1-nemotron-nano-8b-v1
+      - key: TAVILY_API_KEY
+        sync: false
